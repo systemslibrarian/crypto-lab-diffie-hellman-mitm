@@ -136,6 +136,14 @@
   font-size: 0.72rem;
 }
 
+/* The explanatory half must be able to shrink beside the fixed tag. Linux's
+ * fallback font makes "authentication" wider than the remaining 360px-card
+ * space, so permit a last-resort word break instead of page-level overflow. */
+.toy-banner > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 /* ---- the three-party wire (Alice | Mallory | Bob) ------------------------ */
 
 .wire {
