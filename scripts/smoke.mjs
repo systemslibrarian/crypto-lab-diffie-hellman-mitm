@@ -146,10 +146,10 @@ async function run(label, deviceOpts) {
 	assert((await page.locator('#i-out').textContent())?.includes('Pay Mallory $9000'), 'Bob receives Mallory’s rewrite');
 	assert((await page.locator('#i-out').textContent())?.includes('no shared key'), 'Bob can’t read Alice’s original directly');
 
-	// Part 4 — authenticated DH (real ECDSA), honest then tampered.
+	// Part 4 — one-way signed-share check (real ECDSA), honest then tampered.
 	await page.locator('#f-clean').click();
 	await page.waitForFunction(() => /verifies/.test(document.querySelector('#f-out')?.textContent ?? ''));
-	assert((await page.locator('#f-out').textContent())?.includes('Bob accepts'), 'signed honest accepted');
+	assert((await page.locator('#f-out').textContent())?.includes('one-way Alice-to-Bob share check passes'), 'signed honest check passes with its scope visible');
 	await page.locator('#f-tamper').click();
 	await page.waitForFunction(() => /detected/.test(document.querySelector('#f-out')?.textContent ?? ''));
 	assert(

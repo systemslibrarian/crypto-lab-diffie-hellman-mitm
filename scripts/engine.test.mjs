@@ -76,7 +76,7 @@ test('diffieHellman: many instances all agree', () => {
 	}
 });
 
-test('diffieHellman: agrees at 2048-bit production size', () => {
+test('diffieHellman: agrees in the historical 2048-bit reference group', () => {
 	const { p, g } = presetById('real');
 	const r = diffieHellman(p, g, 123456789n, 987654321n);
 	assert.equal(r.agree, true);
@@ -228,7 +228,7 @@ test('interceptMessage: pass-through (no edit) still relays, Bob reads the origi
 	assert.equal(res.bobDirectRead, null); // still no shared Alice–Bob key
 });
 
-test('PRESETS: every breakable preset uses a real prime; real group is 2048-bit', () => {
+test('PRESETS: every breakable preset uses a real prime; reference group is 2048-bit', () => {
 	for (const preset of PRESETS) {
 		assert.equal(isProbablePrime(preset.p), true, `${preset.id} p must be prime`);
 		assert.equal(preset.breakable, discreteLogCost(preset.p).feasibleHere, preset.id);

@@ -182,11 +182,11 @@ function renderHero(): HTMLElement {
 			<div class="cl-hero-main">
 				<h1 class="cl-hero-title">Diffie–Hellman &amp; MITM</h1>
 				<p class="cl-hero-sub">Key exchange · Man-in-the-middle</p>
-				<p class="cl-hero-desc">Run a live Diffie–Hellman exchange, break it by discrete log on toy primes, then watch an active attacker split it into two keys — and stop her by signing the handshake.</p>
+				<p class="cl-hero-desc">Run a live Diffie–Hellman exchange, break it by discrete log on toy primes, then watch an active attacker split it into two keys — and see a one-way signed-share check catch her substitution.</p>
 			</div>
 			<aside class="cl-hero-why" aria-label="Why it matters">
 				<span class="cl-hero-why-label">WHY IT MATTERS</span>
-				<p class="cl-hero-why-text">Unauthenticated DH secures nearly every handshake on the internet, yet an attacker who can alter messages defeats it without breaking any math. That is why TLS, SSH, and Signal authenticate their key exchange — the fix is identity, not bigger numbers.</p>
+				<p class="cl-hero-why-text">Diffie–Hellman underlies many internet handshakes, but bare unauthenticated DH is defeated by an attacker who can alter messages without breaking the math. That is why complete protocols such as TLS, SSH, and Signal authenticate and bind their key exchange — the fix is protocol authentication, not bigger numbers.</p>
 			</aside>
 		</header>
 		<div class="hero-steps">
@@ -206,9 +206,9 @@ function renderHero(): HTMLElement {
 		<p class="hero-text">
 			The trick: <code>(gᵇ)ᵃ = (gᵃ)ᵇ = g<sup>ab</sup></code>. Alice and Bob each raise the
 			other's public value to their own secret and land on <code>g<sup>ab</sup></code>.
-			Eve sees <code>g</code>, <code>gᵃ</code> and <code>gᵇ</code> but recovering
-			<code>a</code> or <code>b</code> means solving a discrete logarithm — easy here,
-			hopeless at real sizes.
+			Eve sees <code>g</code>, <code>gᵃ</code> and <code>gᵇ</code>. Recovering
+			<code>a</code> or <code>b</code> by discrete logarithm is one sufficient attack — easy here,
+			hopeless at real sizes. Computing <code>g<sup>ab</sup></code> directly from the two shares is the distinct Computational Diffie–Hellman (CDH) problem.
 		</p>
 	`;
 	return section;
@@ -227,10 +227,11 @@ function renderPassive(): HTMLElement {
 		<h2>Eve is watching — and it doesn't help her</h2>
 		<p class="section-intro">
 			Eve sees everything on the wire: <code>p</code>, <code>g</code>, Alice's
-			<code>A</code> and Bob's <code>B</code>. To get the shared secret she'd need a
-			private exponent — a discrete log. On these toy primes you can run that attack
-			yourself and watch it succeed; then switch to a 2048-bit modulus and watch it
-			become hopeless.
+			<code>A</code> and Bob's <code>B</code>. Solving a discrete log to recover either
+			private exponent is one way to get the secret; computing <code>g<sup>ab</sup></code>
+			directly is the CDH problem. On these toy primes you can run the discrete-log attack
+			yourself and watch it succeed; then switch to the historical 2048-bit reference group
+			and watch that classroom attack become hopeless.
 		</p>
 		${threatStrip(['Passive eavesdropping (at real sizes)'], ['Active tampering — see Part 3'])}
 		<div class="controls">
@@ -418,6 +419,7 @@ function renderMitm(): HTMLElement {
 		<div class="panel-card intercept">
 			<h3>🦹 Now watch Mallory <em>use</em> those two keys</h3>
 			<p class="panel-copy">Different keys aren't just a curiosity — Mallory holds both, so she can read Alice's message and rewrite it before Bob ever sees it. The text below is <b>really</b> AES-GCM encrypted under the keys from the attack above.</p>
+			<p class="muted" id="demo-kdf-scope"><b>Demo-only key derivation:</b> this relay hashes a minimal big-endian encoding of the raw toy DH value with SHA-256. That is not a production KDF. A real protocol validates the group and received share, defines exact encodings, and uses a standardized extractor/KDF that binds the transcript, identities, suite, and application context.</p>
 			<div class="controls">
 				<div class="field field--grow"><label for="i-msg">👩 Alice's message</label><input id="i-msg" value="Pay Bob $100"></div>
 				<div class="field field--grow"><label for="i-edit">🦹 Mallory rewrites it to</label><input id="i-edit" value="Pay Mallory $9000"></div>
@@ -644,12 +646,14 @@ function renderCompare(): HTMLElement {
 	section.id = 'fix';
 	section.innerHTML = `
 		<p class="section-kicker">Part 4 · What breaks, and the fix</p>
-		<h2>Sign the handshake</h2>
+		<h2>One-way signed-share demonstration</h2>
 		<p class="section-intro">
 			The man-in-the-middle works only because nobody checks who sent a public value.
-			Bind each DH value to an identity with a signature and Mallory's substitution stops
-			verifying. Below is a <b>real</b> P-256 ECDSA signature via WebCrypto — Alice signs
-			her DH value, Bob checks it. Run it clean, then run it with Mallory tampering.
+			Below, Alice binds her identity and both shares into a <b>real</b> P-256 ECDSA
+			signature via WebCrypto, and Bob verifies it with an assumed-authentic Alice public
+			key. Mallory's substitution then fails. This is deliberately one-directional: it is
+			not a complete mutually authenticated AKE and provides no Bob-to-Alice authentication,
+			negotiated-parameter binding, or derived-key confirmation.
 		</p>
 		<div class="compare">
 			<div class="compare-col compare-col--broken">
@@ -662,7 +666,7 @@ function renderCompare(): HTMLElement {
 				</ul>
 			</div>
 			<div class="compare-col compare-col--safe">
-				<h3>Authenticated DH (signed)</h3>
+				<h3>One-way signed-share check</h3>
 				<p class="status status--ok">Mallory is caught</p>
 				<ul>
 					<li>Alice signs her DH value with a long-term identity key.</li>
@@ -682,7 +686,7 @@ function renderCompare(): HTMLElement {
 
 		<h3 style="margin-top:24px">How real protocols authenticate DH</h3>
 		<dl class="kv">
-			<dt>TLS 1.3</dt><dd class="muted" style="font-family:var(--sans)">The server signs the handshake transcript (which includes its ephemeral key share) with its certificate key; the client verifies against the cert chain. SIGMA-style "sign-and-MAC".</dd>
+			<dt>TLS 1.3</dt><dd class="muted" style="font-family:var(--sans)">The server signs the handshake transcript (which includes its ephemeral key share) with its certificate key; the client verifies against the cert chain, and Finished authenticates the transcript under a derived key.</dd>
 			<dt>Signal (X3DH)</dt><dd class="muted" style="font-family:var(--sans)">Bob's identity key signs his <em>signed</em> prekey — <code>Sig(IK_B, Encode(SPK_B))</code> — so a swapped SPK fails to verify. The one-time prekeys are deliberately left unsigned; what binds the session to both identities is that the identity keys are themselves DH inputs (<code>DH(IK_A, SPK_B)</code> and <code>DH(EK_A, IK_B)</code>), not a signature over every ephemeral.</dd>
 			<dt>SSH</dt><dd class="muted" style="font-family:var(--sans)">The server signs the exchange hash with its host key; the famous "host key fingerprint" prompt is you authenticating that key out of band.</dd>
 		</dl>
@@ -723,12 +727,12 @@ function renderCompare(): HTMLElement {
 					res.mitmDetected
 						? 'The transcript Bob verifies (self = Mallory’s value) is not the one Alice signed — verification fails, the man-in-the-middle is detected, and the handshake aborts. The same swap that broke Part 3 is now caught.'
 						: res.accepted
-							? 'Signature verifies — Bob accepts Alice’s authentic share and the exchange continues safely.'
+							? 'Signature verifies — this one-way Alice-to-Bob share check passes. A complete AKE still needs its remaining authentication, negotiation, and key-confirmation steps.'
 							: 'Unexpected state.'
 				}
 			</p>
 			<p class="muted" style="margin-top:6px">${tamper ? 'Mallory could forward Alice’s real value unchanged, but then she doesn’t control the key. To control it she must change the share — and she can’t forge Alice’s signature over the new transcript.' : 'Now try the tamper button: the signature binds Alice’s identity and both shares, so any substitution fails to verify.'}</p>
-			<div class="toy-banner" role="note"><span class="toy-banner-tag">Faithful, simplified</span><span>We sign the transcript (identity + both ephemeral shares), which is what defeats the MITM and identity-misbinding. A full AKE like SIGMA also MACs the transcript under the derived key and binds the negotiated parameters — same idea, more machinery.</span></div>
+			<div class="toy-banner" role="note"><span class="toy-banner-tag">One-way teaching check</span><span>Alice signs her identity and both ephemeral shares, so Bob detects the demonstrated substitution when he already has Alice’s authentic verification key. This is not mutual AKE or peer/key confirmation. A full protocol such as SIGMA also binds identities and session context under derived-key authentication and specifies the other direction and confirmation rules.</span></div>
 		`;
 	}
 
@@ -746,11 +750,11 @@ function renderTakeaways(): HTMLElement {
 		<p class="section-kicker">Part 5 · Key takeaways</p>
 		<h2>When Diffie–Hellman is safe — and when it isn't</h2>
 		<ul class="takeaways">
-			<li><b>Passive ≠ active.</b> DH defeats an eavesdropper by resting on the discrete-log problem. It does <em>nothing</em> against an attacker who can modify messages.</li>
+			<li><b>Passive ≠ active.</b> DH privacy rests on the hardness of computing <code>g<sup>ab</sup></code> from the public shares (CDH); solving a discrete log is one sufficient route. Bare DH does <em>nothing</em> against an attacker who can modify messages.</li>
 			<li><b>The math wasn't broken.</b> The man-in-the-middle never solved a discrete log. He exploited a missing check: "is this public value really from the person I think?"</li>
 			<li><b>Unauthenticated DH gives two keys, not one.</b> After the attack Alice and Bob each share a key with Mallory and none with each other — and the protocol gives them no way to notice.</li>
-			<li><b>Authentication is the fix, not bigger numbers.</b> Signatures, certificates, or a password-authenticated exchange (PAKE) bind each DH value to an identity, so a swap fails to verify.</li>
-			<li><b>This is why real protocols sign the handshake.</b> TLS 1.3, the Signal protocol, SSH, and WireGuard all layer authentication on top of (EC)DH for exactly this reason.</li>
+			<li><b>Authentication is the fix, not bigger numbers.</b> A complete authenticated key-exchange protocol binds identities, fresh shares, session context, and negotiated parameters using its specified credentials and confirmation steps.</li>
+			<li><b>This is why real protocols authenticate the handshake.</b> TLS 1.3, the Signal protocol, SSH, and WireGuard combine (EC)DH with protocol-specific authentication; they are not equivalent to this one-way signature check.</li>
 			<li><b>Never roll your own.</b> Use vetted libraries and standard, authenticated key-exchange protocols. The toy primes here exist only so the attack fits in a browser tab.</li>
 		</ul>
 		${threatStrip(['Passive eavesdropper (real sizes)', 'Active MITM — once authenticated'], ['Active MITM — while unauthenticated'])}
@@ -766,6 +770,7 @@ function renderReferences(): HTMLElement {
 	const refs: { cite: string; href: string; note: string }[] = [
 		{ cite: 'Diffie & Hellman, “New Directions in Cryptography,” IEEE Trans. Information Theory, 1976', href: 'https://ee.stanford.edu/~hellman/publications/24.pdf', note: 'The original key-exchange paper.' },
 		{ cite: 'Krawczyk, “SIGMA: the SIGn-and-MAc Approach to Authenticated Diffie–Hellman,” CRYPTO 2003', href: 'https://webee.technion.ac.il/~hugo/sigma-pdf.pdf', note: 'Why you sign the transcript and MAC it — the basis of TLS 1.3 and IKE authentication.' },
+		{ cite: 'Gennaro, Krawczyk & Rabin, “Secure Hashed Diffie–Hellman over Non-DDH Groups,” EUROCRYPT 2004', href: 'https://eprint.iacr.org/2004/099.pdf', note: 'CDH is the direct shared-value problem; hashed DH also needs explicit extraction and group assumptions.' },
 		{ cite: 'RFC 3526 — MODP Diffie–Hellman groups (incl. the 2048-bit group 14 used here)', href: 'https://www.rfc-editor.org/rfc/rfc3526', note: 'Source of the realistic modulus in this demo.' },
 		{ cite: 'RFC 9846 — TLS 1.3', href: 'https://www.rfc-editor.org/rfc/rfc9846', note: 'Authenticated, ephemeral (EC)DH as deployed.' },
 		{ cite: 'RFC 7748 — Elliptic Curves for Security (X25519)', href: 'https://www.rfc-editor.org/rfc/rfc7748', note: 'The modern ECDH most handshakes actually use.' },
@@ -774,7 +779,8 @@ function renderReferences(): HTMLElement {
 		{ cite: 'FIPS 186-5 — Digital Signature Standard (ECDSA)', href: 'https://csrc.nist.gov/pubs/fips/186-5/final', note: 'The P-256 ECDSA the demo signs with via WebCrypto.' },
 	];
 	const glossary: { term: string; def: string }[] = [
-		{ term: 'Discrete logarithm', def: 'Given g, p and A = gˣ mod p, recovering x. Believed hard for large p; the security DH rests on.' },
+		{ term: 'Discrete logarithm', def: 'Given g, p and A = gˣ mod p, recovering x. This is one sufficient route to break DH, but it is distinct from directly computing the shared value.' },
+		{ term: 'Computational Diffie–Hellman (CDH)', def: 'Given gᵃ and gᵇ, compute gᵃᵇ without either exponent. This is the direct passive shared-value problem.' },
 		{ term: 'Generator / primitive root', def: 'An element g whose powers cycle through the group, so gˣ can land on every value.' },
 		{ term: 'Ephemeral key', def: 'A per-session secret exponent (a, b) discarded afterward — the source of forward secrecy.' },
 		{ term: 'Shared secret', def: 'The common value g^{ab} both parties derive but never transmit.' },

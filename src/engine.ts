@@ -8,13 +8,14 @@
 //   3. The active man-in-the-middle — Mallory runs two independent DH
 //      exchanges (one with Alice, one with Bob) and ends up holding two
 //      different keys while Alice and Bob each believe they share one.
-//   4. The fix — authenticated DH using REAL WebCrypto ECDSA (P-256)
-//      signatures over the ephemeral public values. When Mallory substitutes
-//      a value the signature no longer verifies and the exchange fails closed.
+//   4. A one-way signed-share check using REAL WebCrypto ECDSA (P-256).
+//      When Mallory substitutes Alice's share, Bob's check fails closed. This
+//      is not a complete mutually authenticated key-exchange protocol.
 //
 // Toy primes are intentional: they are the only reason the discrete-log break
-// can run in your browser. Real DH uses 2048–4096-bit safe primes (see
-// MODP_2048). None of this is for production — use a vetted library.
+// can run in your browser. Production protocols choose vetted finite-field or
+// elliptic-curve groups and validate inputs through vetted implementations.
+// None of this is for production — use a standard protocol and library.
 
 // ---------- modular arithmetic (BigInt) --------------------------------------
 
@@ -269,17 +270,18 @@ export function mitm(
 	};
 }
 
-// ---------- the fix: authenticated DH (real ECDSA over WebCrypto) ------------
+// ---------- one-way signed-share check (real ECDSA over WebCrypto) -----------
 
 // Real P-256 ECDSA via SubtleCrypto — not a stand-in. The signature does NOT
 // cover a bare DH value; it covers the *handshake transcript*: the signer's
-// identity plus BOTH ephemeral shares. This is what SIGMA / TLS 1.3 / SSH do,
-// and it matters: signing only your own g^a (with the peer's share unbound)
+// identity plus BOTH ephemeral shares. Binding the peer share matters here:
+// signing only your own g^a (with the peer's share unbound)
 // is open to identity-misbinding / unknown-key-share attacks, where a
 // signature made in one session is replayed into another. Binding the peer's
-// share into the signed transcript closes that. (Real SIGMA additionally MACs
-// the transcript under the derived key; we keep the signature and call out the
-// MAC in the UI rather than implement a full AKE.)
+// share into the signed transcript closes that. This still supplies only
+// Alice-to-Bob authentication under a pre-authenticated verification key.
+// Complete protocols such as SIGMA, TLS and SSH specify their own transcript,
+// identity, negotiated-parameter and key-confirmation rules.
 
 export interface IdentityKey {
 	name: string;
@@ -378,9 +380,10 @@ function hexToBytes(hex: string): Uint8Array {
 	return out;
 }
 
-// Turn a DH shared secret into a 256-bit AES-GCM key: AES-key = SHA-256(secret).
-// (A production stack uses HKDF with a salt and context; SHA-256 keeps the demo
-// dependency-free while staying real WebCrypto.)
+// Demo-only shortcut: AES-key = SHA-256(minimal-big-endian(secret)). A
+// production protocol defines the group/share encodings, validates received
+// values, and uses a standardized extractor/KDF with transcript and context
+// binding. This fixed hash keeps the relay small; it is not that recipe.
 export async function sessionKeyFromSecret(secret: bigint): Promise<CryptoKey> {
 	const digest = await crypto.subtle.digest('SHA-256', bigintToBytes(secret));
 	return crypto.subtle.importKey('raw', digest, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
@@ -514,10 +517,10 @@ export const PRESETS: DhPreset[] = [
 	},
 	{
 		id: 'real',
-		label: 'Realistic — 2048-bit (RFC 3526 group 14)',
+		label: 'Historical reference — 2048-bit (RFC 3526 group 14)',
 		p: MODP_2048,
 		g: 2n,
-		note: 'A real production DH modulus. The exchange still computes instantly; the brute-force break needs ~2^1024 steps and is left disabled.',
+		note: 'Historically standardized RFC 3526 MODP group 14 reference — not a current deployment recommendation. The exchange still computes instantly; the classroom BSGS break would need ~2^1024 steps and is left disabled.',
 		breakable: false,
 	},
 ];

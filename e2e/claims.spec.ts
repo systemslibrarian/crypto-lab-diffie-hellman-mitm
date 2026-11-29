@@ -133,7 +133,7 @@ const PRESETS = [
   { id: 'tiny', label: 'Tiny', p: 23n, g: 5n, bits: 5, breakable: true },
   { id: 'small', label: 'Small', p: 2357n, g: 2n, bits: 12, breakable: true },
   { id: 'medium', label: 'Medium', p: 1000003n, g: 2n, bits: 20, breakable: true },
-  { id: 'real', label: 'Realistic', p: null, g: 2n, bits: 2048, breakable: false },
+  { id: 'real', label: 'Historical reference', p: null, g: 2n, bits: 2048, breakable: false },
 ] as const;
 
 /** Put Part 3 into a known state and reveal the whole walkthrough. */
@@ -303,8 +303,8 @@ test('the 2048-bit group refuses the break, and every surface quotes the same wo
   await page.locator('#p-break').click();
   await settled(page, '#p-out', /baby-step giant-step/);
   const table = await costTable(page);
-  expect(table['Realistic']!.status).toBe('infeasible');
-  const tableExp = table['Realistic']!.cost.match(/2\^(\d+)/)![1]!;
+  expect(table['Historical reference']!.status).toBe('infeasible');
+  const tableExp = table['Historical reference']!.cost.match(/2\^(\d+)/)![1]!;
 
   await stamp(page, '#p-out');
   await page.locator('#p-preset').selectOption('real');
@@ -487,6 +487,24 @@ test('when the chosen exponents make the two keys collide, BOTH panels say so an
 
 // ------------------------------------------------------------ 4. the fix ----
 
+test('learner copy distinguishes CDH, demo KDF, historical group, and one-way authentication scope', async ({ page }) => {
+  await page.goto('.');
+
+  const body = page.locator('body');
+  await expect(body).toContainText('Computational Diffie–Hellman (CDH)');
+  await expect(body).toContainText('one sufficient attack');
+  await expect(page.locator('#demo-kdf-scope')).toContainText('That is not a production KDF');
+  await expect(page.locator('#demo-kdf-scope')).toContainText('binds the transcript, identities, suite, and application context');
+
+  await page.locator('#p-preset').selectOption('real');
+  await expect(page.locator('#p-toy')).toContainText('not a current deployment recommendation');
+  await expect(page.locator('#fix h2')).toHaveText('One-way signed-share demonstration');
+  await expect(page.locator('#fix .section-intro')).toContainText('not a complete mutually authenticated AKE');
+  await expect(page.locator('#fix .section-intro')).toContainText('assumed-authentic Alice public key');
+  await expect(body).not.toContainText('Authenticated DH (signed)');
+  await expect(body).not.toContainText('A real production DH modulus');
+});
+
 test('signed handshake (honest): the signature verifies, Bob proceeds, and the signed shares are the ones Part 3 puts on the wire', async ({
   page,
 }) => {
@@ -507,7 +525,7 @@ test('signed handshake (honest): the signature verifies, Bob proceeds, and the s
   expect(kv["Bob's verify()"]!.text).toBe('true');
   expect(kv['Bob proceeds?']!.text).toBe('yes');
   await expect(page.locator('#f-out .status')).toHaveClass(/status--ok/);
-  await expect(page.locator('#f-out .status')).toContainText('Bob accepts');
+  await expect(page.locator('#f-out .status')).toContainText('one-way Alice-to-Bob share check passes');
 
   // The verifier reconstructed exactly the transcript the signer signed.
   const signedSelf = signed.match(/self=A?=?(\d+)/)![1]!;
