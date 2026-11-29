@@ -327,7 +327,11 @@ button {
 }
 
 .field--wide select {
-  min-width: 18rem;
+  /* Use a definite preferred width instead of a minimum. Native selects size
+     from their longest option on some Linux runners, so the explanatory RFC
+     3526 label must be allowed to shrink inside a narrow card. */
+  width: 18rem;
+  min-width: 0;
   max-width: 100%;
 }
 

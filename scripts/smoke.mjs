@@ -163,6 +163,18 @@ async function run(label, deviceOpts) {
 
 	// No horizontal overflow.
 	const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+	if (overflow) {
+		const offenders = await page.evaluate(() =>
+			[...document.querySelectorAll('*')]
+				.map((el) => {
+					const rect = el.getBoundingClientRect();
+					return { tag: el.tagName.toLowerCase(), id: el.id, className: String(el.className), left: rect.left, right: rect.right, width: rect.width };
+				})
+				.filter(({ left, right }) => left < -1 || right > window.innerWidth + 1)
+				.slice(0, 20),
+		);
+		console.error('Horizontal overflow offenders:', offenders);
+	}
 	assert(!overflow, 'no horizontal overflow');
 
 	assert(errors.length === 0, `no console/page errors${errors.length ? ' -> ' + errors.join(' | ') : ''}`);
