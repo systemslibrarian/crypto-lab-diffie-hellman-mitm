@@ -1,0 +1,54 @@
+{
+  "checkedUtc": "2026-12-21T14:17:12.383308+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1109/tit.1976.1055638",
+      "crossrefDoi": "10.1109/tit.1976.1055638",
+      "title": "New directions in cryptography",
+      "crossrefTitle": [
+        "New directions in cryptography"
+      ],
+      "crossrefAuthors": [
+        {
+          "given": "W.",
+          "family": "Diffie",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "M.",
+          "family": "Hellman",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "authors": [
+        "W. Diffie",
+        "M. Hellman"
+      ],
+      "year": 1976,
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "venue": "IEEE Transactions on Information Theory",
+      "crossrefPages": "644-654",
+      "officialSource": "https://doi.org/10.1109/tit.1976.1055638",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/tit.1976.1055638",
+      "catalogId": "CL10131",
+      "catalogRowAtCheck": 28403,
+      "citation": "W. Diffie, M. Hellman. New directions in cryptography. IEEE Transactions on Information Theory, 1976, pp. 644-654.",
+      "editionNote": "Catalog work identity matched by title. The cited 1976 journal DOI and byline are independently verified; the stored catalog copy was not compared byte for byte."
+    }
+  ]
+}

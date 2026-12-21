@@ -289,7 +289,14 @@ button {
 
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.field--wide {
+  flex: 0 1 18rem;
 }
 
 .field label {
@@ -426,3 +433,20 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+#further-reading, #further-reading * { box-sizing: border-box; }
+#further-reading {
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-strong);
+  color: var(--ink-strong);
+  overflow-wrap: anywhere;
+}
+#further-reading h2 { margin-top: 0; }
+#further-reading ul { padding-left: 1.25rem; list-style: disc; }
+#further-reading li + li { margin-top: 0.9rem; }
+#further-reading a { color: var(--ink-strong); text-decoration: underline; text-underline-offset: 0.12em; }

@@ -1,0 +1,10 @@
+[
+  {
+    "doi": "10.1109/tit.1976.1055638",
+    "citation": "W. Diffie, M. Hellman. New directions in cryptography. IEEE Transactions on Information Theory, 1976, pp. 644-654.",
+    "catalogId": "CL10131",
+    "checkedUtc": "2026-12-21",
+    "label": "Original key-exchange construction",
+    "note": "The original journal paper introducing the public-key agreement construction."
+  }
+]

@@ -5,13 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "npm run reading:check && tsc && vite build",
     "preview": "vite preview",
     "test": "node --experimental-strip-types --no-warnings --test scripts/engine.test.mjs",
     "smoke": "node scripts/smoke.mjs",
     "axe": "node scripts/axe.mjs",
     "test:a11y": "playwright test",
-    "verify": "npm run build && npm test"
+    "verify": "npm run build && npm test",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
