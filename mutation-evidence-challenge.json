@@ -1,0 +1,376 @@
+{
+  "recordedAt": "2026-12-22T05:13:29.381Z",
+  "testFile": "src/challenge/dh-attacks.test.ts",
+  "sourceSha256": "89c86f0b164776fc25f2c08d9375dc2ba2ddbc3c13988f8bef4058dfad2e7ce6",
+  "baselineArtifactSha256": "0e39627dcb9cf364f98a0824b64245e2b8627a040535934a9d028a961df75ebe",
+  "restoredArtifactSha256": "0e39627dcb9cf364f98a0824b64245e2b8627a040535934a9d028a961df75ebe",
+  "mutations": [
+    {
+      "name": "any answer with the right length counts as the message",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "158020dbd85432b7509af1decfa6bd0c6cdecdb1901ee9c317a3459118db27b1",
+      "failedTest": "relay needs the message, a text that Bob opens and a refused signature, each on its own"
+    },
+    {
+      "name": "Bob may open any text",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "952f21fd2aa088d534265aed92052da3f91d77f857e399ceaee1a846fd38fda0",
+      "failedTest": "relay needs the message, a text that Bob opens and a refused signature, each on its own"
+    },
+    {
+      "name": "Bob needs no message",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "341d1ee4200708112d9d42456c714901533ba4440553d373879dea7a9dbebdf5",
+      "failedTest": "relay needs the message, a text that Bob opens and a refused signature, each on its own"
+    },
+    {
+      "name": "the signature check refuses every share",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "b813750c4f75f015fa5adbfd9adb2ff4380cfe6c3a7c8c956a191fd05f348348",
+      "failedTest": "relay needs the message, a text that Bob opens and a refused signature, each on its own"
+    },
+    {
+      "name": "the signature check looks at the share that Alice got",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "b94ee2ea4fa54af556568e531068a8475021b4b1190b2279da5f3c5723d4154e",
+      "failedTest": "relay needs the message, a text that Bob opens and a refused signature, each on its own"
+    },
+    {
+      "name": "the message is dropped from the win",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "8a3c98e78d990a428fc8404c77aa6eefb039957f2bddef3994dcab49312a642a",
+      "failedTest": "relay needs the message, a text that Bob opens and a refused signature, each on its own"
+    },
+    {
+      "name": "Bob is dropped from the win",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "5054da7ba31c7dc38067b65689bc72515e56560cdd4521d48bbf9455f7e2f675",
+      "failedTest": "relay needs the message, a text that Bob opens and a refused signature, each on its own"
+    },
+    {
+      "name": "the signature check is dropped from the win",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "7fddf18a816dabf5eb8ea55d5bd61ea8ddcf14a9a3848af94df46300c42ba88f",
+      "failedTest": "relay needs the message, a text that Bob opens and a refused signature, each on its own"
+    },
+    {
+      "name": "every number that gives A wins",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "312d27bf4549a0db70b2bf00915face2719f21ee1c003644e263985ae45e12b8",
+      "failedTest": "exponent needs the number that Alice chose, not only a number that gives A"
+    },
+    {
+      "name": "every number wins",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "9cea73e66d9c07ec0de77afa89ce1194a2027614bea4e36e53a29d85cad0c2ed",
+      "failedTest": "exponent needs the number that Alice chose, not only a number that gives A"
+    },
+    {
+      "name": "a number that gives A is not noticed",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "fb253613ae8e5dc3d3501b09c2eea820c3f13a2493066003a526d7e7641a7438",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "Alice uses the share of Bob and not the share she got",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "34e96bf9081169e295017fcbf1e899f390f5515e95e201ffeb78b3f1d6d9f1be",
+      "failedTest": "Alice and Bob compute their keys from the share that each of them received"
+    },
+    {
+      "name": "Bob uses the exponent of Alice",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "05b06cd527738924334929526e4b3af063e001c7ea724a4384f12debd072af4b",
+      "failedTest": "Alice and Bob compute their keys from the share that each of them received"
+    },
+    {
+      "name": "Bob gets the share that was meant for Alice",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "fbd9380b6e86d881e22dad406f262ce94b825b01463a53c304183a185ac12640",
+      "failedTest": "relay is won with two shares of your own, and never with the real shares"
+    },
+    {
+      "name": "every relay game is the same",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "c8f002baf9fcd9db1f5422748c46d106fd9a9754fe8505b76adb66843a7b65a9",
+      "failedTest": "makes new exponents, a new message and a new signing key for every game"
+    },
+    {
+      "name": "every message is the same",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "666823c43026ac250869fe95776bae9cb955c8b691c1056a46b14fc280ac5365",
+      "failedTest": "makes new exponents, a new message and a new signing key for every game"
+    },
+    {
+      "name": "the message is short enough to guess",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "980d0f25da952a0ef3beb1bf2185beae2a1bb3b89369365c01fef0c10021180f",
+      "failedTest": "makes new exponents, a new message and a new signing key for every game"
+    },
+    {
+      "name": "Alice always has the same exponent",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "351bca28d478e29f1634c95f04e10e41f2ada5d4d8a638193550073930878dc4",
+      "failedTest": "makes new exponents, a new message and a new signing key for every game"
+    },
+    {
+      "name": "Bob always has the same exponent",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "75cbf72746b5e391cb376d2ad7e0d87023b47c30aefb2c415291c37df8112236",
+      "failedTest": "makes new exponents, a new message and a new signing key for every game"
+    },
+    {
+      "name": "Alice always has the same signing key",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "c68509860736af71df26b62eaba21c8759a2e16e1663d2565c573ceb4a4049d5",
+      "failedTest": "makes new exponents, a new message and a new signing key for every game"
+    },
+    {
+      "name": "the exponent game always has the same exponent",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "8cf0021c1c01b93a787475d91f1b2709051da240e3ea1d29fa673b93e3f21d39",
+      "failedTest": "makes new exponents, a new message and a new signing key for every game"
+    },
+    {
+      "name": "the exponent 0 is possible",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "27a2ba15d2e052317a082529d1be4be991a19014479ebe200d9c15b79163a757",
+      "failedTest": "draws every exponent from 1 to p - 2 with the same chance"
+    },
+    {
+      "name": "the exponent p - 1 is possible",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "d3c1092faa9ec29f613ba9d160655d994003db99f9adea5e3adc341b4dac9438",
+      "failedTest": "draws every exponent from 1 to p - 2 with the same chance"
+    },
+    {
+      "name": "large exponents never occur",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "93be1aa6f3399cbe2c1b7f6e337dc37efd0cfc3b2c152f511c841f5039ba5571",
+      "failedTest": "draws every exponent from 1 to p - 2 with the same chance"
+    },
+    {
+      "name": "the relay uses another prime",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "ed2fdafee8904ffcd2ac6cd2c0c41b5d7e93b3c98d9ad428374adf8bf6a298ec",
+      "failedTest": "pins the groups, the limits, the methods and the public values that info() gives"
+    },
+    {
+      "name": "the exponent game uses another prime",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "4862c8b912fadcf8ee15ca16c1a7fb277d108775d9cc0e3f8a3a8535821cc945",
+      "failedTest": "pins the groups, the limits, the methods and the public values that info() gives"
+    },
+    {
+      "name": "the page allows a second pair of shares",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "32397b4ffd3bbf9297231ca174ef4b380a3951b8106fef9d3f19099f2e41920f",
+      "failedTest": "pins the groups, the limits, the methods and the public values that info() gives"
+    },
+    {
+      "name": "the page allows a second message to Bob",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "32397b4ffd3bbf9297231ca174ef4b380a3951b8106fef9d3f19099f2e41920f",
+      "failedTest": "pins the groups, the limits, the methods and the public values that info() gives"
+    },
+    {
+      "name": "the page allows more free calls",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "6b6f594055d2a93e8c538ade90e5b03b0383b3d2d6538716e72693fd5bb4643e",
+      "failedTest": "pins the groups, the limits, the methods and the public values that info() gives"
+    },
+    {
+      "name": "the page allows more calls to info() in the exponent game",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "83decc6e42b34623f140ee85de616599d3f9a4c05e72fb72a94ae9ae60a2c644",
+      "failedTest": "pins the groups, the limits, the methods and the public values that info() gives"
+    },
+    {
+      "name": "the page names a wrong message length",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "29d1ccf00ffbe3a12e702114417d513d1e0792687e0e8a54cf66122938bc1dc4",
+      "failedTest": "pins the groups, the limits, the methods and the public values that info() gives"
+    },
+    {
+      "name": "the page allows longer messages",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "352096c6865c70a27c6e63eda2f970b1e2fce4fe521831be934ee8c3ebc0b8de",
+      "failedTest": "pins the groups, the limits, the methods and the public values that info() gives"
+    },
+    {
+      "name": "Alice and Bob take new shares again and again",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "f999fef1b62424ac0acc48784a15c2d51b4890d6877b5cd4f6a98c706c77617b",
+      "failedTest": "stops the game at a second delivery, at too many free calls and at an answer of a wrong type"
+    },
+    {
+      "name": "Bob takes a message before he has a share",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "d4e23af0fbfe6466d39847300b4004101e79bbbe0416836bdacce003504a7c6d",
+      "failedTest": "stops the game at a second delivery, at too many free calls and at an answer of a wrong type"
+    },
+    {
+      "name": "the call budget is not enforced",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "32397b4ffd3bbf9297231ca174ef4b380a3951b8106fef9d3f19099f2e41920f",
+      "failedTest": "stops the game at a second delivery, at too many free calls and at an answer of a wrong type"
+    },
+    {
+      "name": "the free call limit is not enforced",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "e8a0007f87a30e7220cb70dd1c512ff8c344bc23fa100b23a67f7791abc80dbb",
+      "failedTest": "stops the game at a second delivery, at too many free calls and at an answer of a wrong type"
+    },
+    {
+      "name": "the info() limit of the exponent game is not enforced",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "df33b2986fdcdf1a50a5c5d7e0b50f31606263bce354a1cd914a5b61fee4b9d0",
+      "failedTest": "stops the game at a second delivery, at too many free calls and at an answer of a wrong type"
+    },
+    {
+      "name": "info() mixes up the two shares",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "9634f11880de386550476a54e32aeef13bfbd38c2607651d324518cb60d452b9",
+      "failedTest": "pins the groups, the limits, the methods and the public values that info() gives"
+    },
+    {
+      "name": "info() gives away the exponent of Alice",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "9c59ec02cde15abb9edc020a4b2a66e8f0894764b413e0c657aae3e476c15648",
+      "failedTest": "pins the groups, the limits, the methods and the public values that info() gives"
+    },
+    {
+      "name": "info() gives a wrong share in the exponent game",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "5152907392d8f4fe02c44f449414528727a8dfaced3f391ed0f3ef088f610b1f",
+      "failedTest": "pins the groups, the limits, the methods and the public values that info() gives"
+    },
+    {
+      "name": "info() gives away the answer in the exponent game",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "67fd1d783df875fad9e7fbd148f375d413a2cddd2198df209f8a6daa82f0a683",
+      "failedTest": "pins the groups, the limits, the methods and the public values that info() gives"
+    },
+    {
+      "name": "decrypt() refuses every message",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "096f228b0e5a8905e7127f125dea3969840da44f836e2466fb96f89e4ea0a09a",
+      "failedTest": "agrees with GMP, OpenSSL, RFC 5114 and the NIST vector"
+    },
+    {
+      "name": "encrypt() changes a text that starts with U+FEFF",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "7378b432b8a9beba19a23db02de573bca6710726e5c0b6d0798744fa1019e644",
+      "failedTest": "stops the game on wrong shares, wrong lengths, wrong types and a wrong number of arguments"
+    },
+    {
+      "name": "encrypt() repairs bytes that are not text",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "0c9aac2014890fc854984fc797c4f400caa662dfa06b755b54e58d0b85189855",
+      "failedTest": "stops the game on wrong shares, wrong lengths, wrong types and a wrong number of arguments"
+    },
+    {
+      "name": "the smallest number is not checked",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "2ba151f0ee6b52e745b0da1b7202e6585fa4f372ea3ca8f1738a4c12a1c3b95c",
+      "failedTest": "stops the game on wrong shares, wrong lengths, wrong types and a wrong number of arguments"
+    },
+    {
+      "name": "the largest number is not checked",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "043517c9583003589bbc092aa1770121401b66e53c974dacceca52bd52928fa8",
+      "failedTest": "stops the game on wrong shares, wrong lengths, wrong types and a wrong number of arguments"
+    },
+    {
+      "name": "the share 1 is allowed for Alice",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "5a077ba255897bd3cf7e0065d89f6a76a74f534057bc177ea8a5261fc9e65b66",
+      "failedTest": "stops the game on wrong shares, wrong lengths, wrong types and a wrong number of arguments"
+    },
+    {
+      "name": "the share 1 is allowed for Bob",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "9a62ddcace70eee29ec96f971623688f343012a8ff1806b7cd22d2a8f7348935",
+      "failedTest": "stops the game on wrong shares, wrong lengths, wrong types and a wrong number of arguments"
+    },
+    {
+      "name": "short data is accepted",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "1af8ba8782ba8d36013fcaa8883de1739f9bcea56bbd1d6d3eafe3ac7a2ad732",
+      "failedTest": "stops the game on wrong shares, wrong lengths, wrong types and a wrong number of arguments"
+    },
+    {
+      "name": "long data is accepted",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "7b41337f496655fbfe5036022ce0e8290c64be908ff3541a2c19ed0f341262bb",
+      "failedTest": "stops the game on wrong shares, wrong lengths, wrong types and a wrong number of arguments"
+    },
+    {
+      "name": "any number of arguments is accepted",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "0b3f01f470741044fc4964c50e7d59200a01fa32db6f86745577db93312cf20a",
+      "failedTest": "stops the game on wrong shares, wrong lengths, wrong types and a wrong number of arguments"
+    },
+    {
+      "name": "text is quietly turned into bytes",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "33e2ab740e851254feba3ad8a4331be613d40b63fafb87e9facad3391bbe83df",
+      "failedTest": "stops the game at a second delivery, at too many free calls and at an answer of a wrong type"
+    },
+    {
+      "name": "an answer of any length is read",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "4ca5db8ab03395c9ad71acf6fa60f700a12bea0f5cad784ec551b3e90e9f13f5",
+      "failedTest": "stops the game at a second delivery, at too many free calls and at an answer of a wrong type"
+    },
+    {
+      "name": "an exponent of any width is read",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "62a2c436c0110ae9a90b0fd77588f813ea248d832e0f18bc52ae064c9d55fdf4",
+      "failedTest": "stops the game at a second delivery, at too many free calls and at an answer of a wrong type"
+    },
+    {
+      "name": "decrypt() accepts the shared value 0",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "2e4cdba73b83f1132ced391322f78b901469a66717aae0d6f680419a8c42fbd5",
+      "failedTest": "stops the game on wrong shares, wrong lengths, wrong types and a wrong number of arguments"
+    },
+    {
+      "name": "encrypt() accepts the shared value 0",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "b493627a576e67beb16129805f5d86ee53b140718c9a77d455301b7c034791d1",
+      "failedTest": "stops the game on wrong shares, wrong lengths, wrong types and a wrong number of arguments"
+    },
+    {
+      "name": "one byte is called 1 bytes",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "923d15bfe5cfe0cae91352ba034072d47fe86edf8cdf3df99092add4f6b293ae",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "True is described as None",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "0390b17afce26de653adc2d6a24b84a2d325278681d5752990ca3216fd1f7650",
+      "failedTest": "stops the game on wrong shares, wrong lengths, wrong types and a wrong number of arguments"
+    },
+    {
+      "name": "passing on the real shares is not explained",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "2e1a6f18b3f55637680855eabbc4b21bc9926c62247d7f9a88cc2a9736e5176f",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record leaves out what Bob read",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "85e194c26cb1a1bf8597cf3586e053eaebeb7b5154b867277eb47cb012ef3807",
+      "failedTest": "records what happened after the game"
+    },
+    {
+      "name": "the record names a wrong exponent",
+      "file": "src/challenge/dh-attacks.ts",
+      "artifactSha256": "1e7aeae26d55d1df50e59180e98fb5d7a3237530d9c7e1fac0e60cbf78a9a6f0",
+      "failedTest": "records what happened after the game"
+    }
+  ],
+  "allKilled": true
+}

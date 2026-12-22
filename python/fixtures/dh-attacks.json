@@ -1,0 +1,83 @@
+{
+  "source": "Two example games made for this lab. Every exponent, IV and the signing key is SHA-256 of a short label. Published values: RFC 5114 section 2.1 and appendix A.1 (1024-bit group), and NIST CAVP file gcmEncryptExtIV256.rsp (Keylen 256, IVlen 96, PTlen 408, AADlen 0, Taglen 128, Count 0). The number 23 example is the one that the page shows, solved by trying every exponent.",
+  "computed_with": "Python 3.13.18 with gmpy2 2.3.2 (GMP 6.3.0) for the powers, sympy 1.14.0 for the primes and primitive roots, hashlib, and the cryptography package 51.0.1 (OpenSSL 4.1.1 1 Dec 2026) for AES-GCM and ECDSA. No code of this lab or of this kit was used.",
+  "relay": {
+    "p": 4503599627367563,
+    "g": 2,
+    "a": 956753166829299,
+    "b": 2638174198742121,
+    "m1": 4172895951695830,
+    "m2": 29620897017205,
+    "A": 991598601650394,
+    "B": 2224860117677557,
+    "M1": 3312007676496957,
+    "M2": 2632617386390149,
+    "message": "Pay Bob $100, reference 1fb96535854cd2a3",
+    "alice_and_mallory": {
+      "shared_value": 1934775639384354,
+      "shared_value_hex": "06dfab0eb4a122",
+      "aes_key": "2595bc1b25932b5833f52d6e80824c47abfad67850711b14eefc6200b6ddc6a8",
+      "iv": "02774384a4ab6419ecd30dea",
+      "ciphertext": "4ec15eb19305da113850d80a73cbbf043e60e6a49cfe57dbfdd2b0098f62ce391acb8dc276754ab706bea7c6950bd99b46041e4b6d7f33f7"
+    },
+    "mallory_and_bob": {
+      "shared_value": 4100373247878684,
+      "shared_value_hex": "0e91448ae2e61c",
+      "aes_key": "a3b686b5d5bcc3c50d0e6f8fc46b171f347a61b3041588100819a0eef6179bad",
+      "iv": "87740887a62dc82b25609467",
+      "ciphertext": "69634314999f342fc7b37f452a27e15f83dd4a1d0fdf18b1f608ab573aac5122aea866105eb484b932fccb9827ea15d5e0fe6a22860c514a"
+    },
+    "alice_and_bob_without_mallory": {
+      "shared_value": 4025589010129945,
+      "shared_value_hex": "0e4d407af5e419",
+      "aes_key": "caf776d2eae7165cdc40e4e6ec7521c39fa59d0d2eba8034165ab78b7f1379db",
+      "iv": "12c1d03582d9e83cec54cf94",
+      "ciphertext": "88f722d339f0fd13dc4e50f7c7aa77422de093a297746999cce94630fc075aace2e76088f8c6f697fc31d69ff9eb799f335c2dbdf542f58f"
+    },
+    "short_shared_value": {
+      "shared_value": 34359738368,
+      "shared_value_hex": "0800000000",
+      "aes_key": "18b1b592a44f7fbe33dab6a3d22857eea5118da14d6fabbc59b0681dbf1286f1",
+      "iv": "0c7d4abef93c9651c3a85da5",
+      "ciphertext": "1025f95112b84871dd0cf914e991bdde43b3442c78922929291047e6d89a6a703972db52b6fb8a9db9489bd18db52614cb1fdec8940f2781"
+    },
+    "signed_check": {
+      "public_key_spki": "3059301306072a8648ce3d020106082a8648ce3d0301070342000440fb499147ccf25c343ba54412e2f5534c378b83224dfb09c06249ea45a5a0dbb59d1f5968acd2a660dbb040ab7f83fe2462933d33af3a436a3c7a094427fc7e",
+      "transcript": "DH-MITM/v1\nsigner=Alice\nself=0x385da8a6940da\npeer=0x7e77f9cfd35f5",
+      "signature": "1570fd2ef3265e1133dd9959555e86041d8431b8659fd4cd054ac9f9eab28d54f8749507e151eb2fb75a20df10367c6e2d65baa5c72537c2f116c33259900eb4",
+      "accepts_A": true,
+      "accepts_M2": false
+    }
+  },
+  "exponent": {
+    "p": 17179867547,
+    "g": 2,
+    "a": 15523805983,
+    "A": 3736818143,
+    "answer": "039d4a7b1f",
+    "same_share_from": 32703673529,
+    "page_example": {
+      "p": 23,
+      "g": 5,
+      "A": 8,
+      "a": 6
+    }
+  },
+  "published": {
+    "rfc5114_a1": {
+      "p": "b10b8f96a080e01dde92de5eae5d54ec52c99fbcfb06a3c69a6a9dca52d23b616073e28675a23d189838ef1e2ee652c013ecb4aea906112324975c3cd49b83bfaccbdd7d90c4bd7098488e9c219a73724effd6fae5644738faa31a4ff55bccc0a151af5f0dc8b4bd45bf37df365c1a65e68cfda76d4da708df1fb2bc2e4a4371",
+      "g": "a4d1cbd5c3fd34126765a442efb99905f8104dd258ac507fd6406cff14266d31266fea1e5c41564b777e690f5504f213160217b4b01b886a5e91547f9e2749f4d7fbd7d3b9a92ee1909d0d2263f80a76a6a24c087a091f531dbf0a0169b6a28ad662a4d18e73afa32d779d5918d08bc8858f4dcef97c2a24855e6eeb22b3b2e5",
+      "xA": "b9a3b3ae8fefc1a2930496507086f8455d48943e",
+      "yA": "2a853b3d92197501b9015b2deb3ed84f5e021dcc3e52f109d3273d2b7521281cbabe0e76ff5727fa8acce26956ba9a1fca26f20228d8693feb10841d84a7360054ece5a7f5b7a61ad3dfb3c60d2e43106d8727da37df9cce95b478755d06bcea8f9d45965f75a5f3d1df3701165fc9e50c4279ceb07f989540ae96d5d88ed776",
+      "xB": "9392c9f9eb6a7a6a9022f7d83e7223c6835bbdda",
+      "yB": "717a6cb053371ff4a3b932941c1e5663f861a1d6ad34ae66576dfb98f6c6cbf9ddd5a56c7833f6bcfdff095582ad868e440e8d09fd769e3ceccdc3d3b1e4cfa057776caaf9739b6a9fee8e7411f8d6dac09d6a4edb46cc2b5d5203090eae6126311e53fd2c14b574e6a3109a3da1be41bdceaa186f5ce06716a2b6a07b3c33fe",
+      "Z": "5c804f454d30d9c4df85271f93528c91df6b48ab5f80b3b59caac1b28f8acba9cd3e39f3cb614525d9521d2e644c53b807b810f340062f257d7d6fbfe8d5e8f072e9b6e9afda9413eafb2e8b0699b1fb5a0caceddeaead7e9cfbb36ae2b420835bd83a19fb0b5e96bf8fa4d09e345525167ecd9155416f46f408ed31b63c6e6d"
+    },
+    "nist_aes256_gcm": {
+      "key": "1fded32d5999de4a76e0f8082108823aef60417e1896cf4218a2fa90f632ec8a",
+      "iv": "1f3afa4711e9474f32e70462",
+      "plaintext": "06b2c75853df9aeb17befd33cea81c630b0fc53667ff45199c629c8e15dce41e530aa792f796b8138eeab2e86c7b7bee1d40b0",
+      "ciphertext_and_tag": "91fbd061ddc5a7fcc9513fcdfdc9c3a7c5d4d64cedf6a9c24ab8a77c36eefbf1c5dc00bc50121b96456c8cd8b6ff1f8b3e480f30096d340f3d5c42d82a6f475def23eb"
+    }
+  }
+}

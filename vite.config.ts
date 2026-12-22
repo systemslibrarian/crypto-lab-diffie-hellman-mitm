@@ -1,6 +1,14 @@
 import { defineConfig } from 'vite';
+import pyodideAssets from 'crypto-lab-hidden-bit/vite-pyodide';
+import pythonKit from 'crypto-lab-hidden-bit/vite-python-kit';
 
 export default defineConfig({
+  build: { target: 'es2022' },
+  worker: { format: 'es' as const },
+  plugins: [
+    pyodideAssets(),
+    pythonKit({ directory: 'python', fileName: 'diffie-hellman-mitm-python-kit.zip', prefix: 'diffie-hellman-mitm-python-kit' }),
+  ],
   base: '/crypto-lab-diffie-hellman-mitm/',
   // Pin the preview port. Without this, `vite preview` binds its default 4173 —
   // a port a dozen labs in this fleet used to share. That made this lab both a

@@ -4,6 +4,8 @@
 
 An interactive lesson on the **Diffie–Hellman key exchange** and the **man-in-the-middle attack** that breaks it when it is left unauthenticated. Diffie–Hellman solves a single problem: two parties who have never met agree on a shared secret over a channel anyone can read. The direct passive problem is **Computational Diffie–Hellman (CDH)**—computing `g^(ab)` from `g^a` and `g^b`; solving either **discrete logarithm** is one sufficient route, not a known equivalence in general. Its security model is precise and narrow: bare DH provides **no authentication**, so an active attacker who can modify messages can run two separate exchanges and sit in the middle. Every number in the demo is real, hand-rolled BigInt modular arithmetic (no faked math), and the discrete-log break and one-way ECDSA signed-share check both actually run in your browser. The latter assumes Bob already has Alice's authentic verification key and is not a complete mutually authenticated AKE. The toy primes exist only so the attack is fast enough to watch; this is a teaching tool, not a library.
 
+At the end of the page, the [Challenge](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/#challenge) lets students write both attacks themselves in Python and measure how often they work.
+
 ## When to Use It
 
 - **Teaching why "secure key exchange" needs authentication** — the demo shows the math is fine and the *protocol* is what fails, which is the point students most often miss.
@@ -16,7 +18,39 @@ An interactive lesson on the **Diffie–Hellman key exchange** and the **man-in-
 
 **[systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/)**
 
-The page is one scrollable lesson in five parts. You can run a Diffie–Hellman exchange on four parameter sets (`p = 23` up to the historically standardized 2048-bit RFC 3526 group 14 reference), press **Break it** to recover Alice's secret exponent with a baby-step giant-step discrete-log attack, switch on **Mallory** to watch an active man-in-the-middle give Alice and Bob two different keys, and run a **real WebCrypto ECDSA** one-way signed-share check that catches the demonstrated tamper and fails closed. The relay derives an AES key with a deliberately demo-only `SHA-256(minimal-big-endian(shared value))` shortcut; production protocols validate the group/share and use a standardized transcript- and context-bound KDF. Controls: parameter preset, the private exponents `a` and `b`, Mallory's two exponents `m₁`/`m₂`, and honest-vs-tampered signed-delivery buttons.
+The page is one scrollable lesson in five parts. You can run a Diffie–Hellman exchange on four parameter sets (`p = 23` up to the historically standardized 2048-bit RFC 3526 group 14 reference), press **Break it** to recover Alice's secret exponent with a baby-step giant-step discrete-log attack, switch on **Mallory** to watch an active man-in-the-middle give Alice and Bob two different keys, and run a **real WebCrypto ECDSA** one-way signed-share check that catches the demonstrated tamper and fails closed. The relay derives an AES key with a deliberately demo-only `SHA-256(minimal-big-endian(shared value))` shortcut; production protocols validate the group/share and use a standardized transcript- and context-bound KDF. Controls: parameter preset, the private exponents `a` and `b`, Mallory's two exponents `m₁`/`m₂`, and honest-vs-tampered signed-delivery buttons. After the five parts, the **Challenge** panel runs Python that you write: relay a message as Mallory, then recover an exponent as Eve.
+
+## Challenge: Write Both Attacks in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/#challenge) lets students write and run Python in the page. It has two exercises at intermediate level. Alice and Bob exist only inside the page, and nothing goes over a network.
+
+**1. Read Alice's message and pass it on (active attacker).** The program is Mallory from Part 3.
+
+- **What the program receives:** `p`, `g`, `A` and `B`, and Alice's sealed message after it has given a share to each side. Two free methods encrypt and decrypt with the key that belongs to a given shared value.
+- **What it must return:** Alice's message, as bytes.
+- **How a game is won:** the program returns exactly the message Alice wrote, Bob opens the same text with his own key, and the signed-share check of Part 4 refuses the share that Bob got. The last rule shows that the same relay fails when Alice signs.
+
+The prime has 52 bits. Each side takes one share per game, and Bob takes one message.
+
+**2. Find Alice's secret exponent (passive attacker).** The program is Eve from Part 2.
+
+- **What the program receives:** `p`, `g` and `A`.
+- **What it must return:** the exponent `a`, as exactly 5 bytes with the highest byte first.
+- **How a game is won:** the number is the exponent that Alice chose.
+
+The prime has 34 bits. That is too many for a loop over all exponents in the 4 seconds of a game, and few enough for baby-step giant-step.
+
+Every game makes new exponents, and the first exercise also a new message with 64 random bits. The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win.
+
+| Program | Exercise 1 | Exercise 2 |
+| --- | --- | --- |
+| Worked solution | wins every game | wins every game |
+| Starter | wins none | wins 1 in about 17 billion games |
+| Solution without its key idea | passes the real shares on: wins none | leaves the giant steps out of the answer: wins 1 in about 131,000 games |
+
+The results are about these two small groups, not about a real protocol. The shares, keys, AES-GCM and the signed-share check come from `src/engine.ts`, the same code that the exhibits use. The rules of the games are in `src/challenge/dh-attacks.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `diffie-hellman-mitm-python-kit.zip`, which plays the same games on your own computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## How to Run Locally
 
@@ -27,7 +61,19 @@ npm install
 npm run dev
 ```
 
-No environment variables, no API keys, no backend — everything runs client-side in the browser. `npm run build` type-checks and produces the static `dist/`; `npm test` runs the engine unit tests; `npm run verify` does both.
+No environment variables, no API keys, no backend — everything runs client-side in the browser. `npm run build` type-checks and produces the static `dist/`; `npm test` runs the unit tests and the tests of the Python kit; `npm run verify` does both.
+
+## Build & Verify
+
+| Command | What it checks |
+| --- | --- |
+| `npm run build` | the reading list, the types and the production build |
+| `npm run test:unit` | 21 tests of the engine and 15 tests of the Challenge games |
+| `npm run test:python` | 15 tests of the Python kit (needs `python3`, 3.10 or newer) |
+| `npm run test:challenge-mutations` | puts 61 deliberate mistakes into the rules of the games, one at a time, and requires a named test to fail for each |
+| `npm run test:a11y` | the browser tests, with accessibility checks and complete Challenge runs |
+
+`npm test` runs the unit tests and the kit tests together. The expected values in `python/fixtures/dh-attacks.json` were computed with GMP and OpenSSL or come from RFC 5114 and a NIST test file. They do not come from the code of this lab.
 
 ## Part of the Crypto-Lab Suite
 

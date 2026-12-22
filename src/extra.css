@@ -648,3 +648,56 @@
   color: var(--ok);
   border-color: color-mix(in srgb, var(--ok) 45%, transparent);
 }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ------- */
+
+.hero-panel > .challenge-callout {
+  margin: 0;
+  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.challenge-callout a {
+  font-weight: 700;
+}
+
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: var(--on-accent);
+  --student-bg: var(--input-bg);
+  --student-bg-raised: var(--panel-strong);
+  --student-surface: var(--panel);
+  --student-surface-2: var(--panel-strong);
+  --student-surface-3: var(--panel-strong);
+  --student-border: var(--line);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--ink);
+  --student-text-dim: var(--ink-soft);
+  --student-text-muted: var(--ink-soft);
+  --student-neutral: var(--ink-soft);
+  --student-neutral-bg: var(--panel-strong);
+  --student-ok: var(--ok);
+  --student-ok-bg: color-mix(in srgb, var(--ok) 12%, var(--surface-solid));
+  --student-ok-ink: var(--ink-strong);
+  --student-warning: var(--accent);
+  --student-warning-bg: color-mix(in srgb, var(--accent) 12%, var(--surface-solid));
+  --student-alarm: var(--alarm);
+  --student-alarm-bg: color-mix(in srgb, var(--alarm) 12%, var(--surface-solid));
+  --student-alarm-ink: var(--ink-strong);
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto 24px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background-color: var(--panel);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 5rem;
+}
+
+@media (max-width: 640px) {
+  #challenge {
+    padding: 18px 14px;
+  }
+}

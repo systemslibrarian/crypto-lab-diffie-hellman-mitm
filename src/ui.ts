@@ -189,6 +189,9 @@ function renderHero(): HTMLElement {
 				<p class="cl-hero-why-text">Diffie–Hellman underlies many internet handshakes, but bare unauthenticated DH is defeated by an attacker who can alter messages without breaking the math. That is why complete protocols such as TLS, SSH, and Signal authenticate and bind their key exchange — the fix is protocol authentication, not bigger numbers.</p>
 			</aside>
 		</header>
+		<aside class="challenge-callout" aria-label="Student challenge">
+			<a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+		</aside>
 		<div class="hero-steps">
 			<div class="hero-step">
 				<b>1 · Public setup</b>
@@ -823,6 +826,7 @@ const NAV_ITEMS: { id: string; label: string }[] = [
 	{ id: 'fix', label: 'The fix' },
 	{ id: 'takeaways', label: 'Takeaways' },
 	{ id: 'refs', label: 'Reference' },
+	{ id: 'challenge', label: 'Challenge' },
 ];
 
 function renderNav(): HTMLElement {
