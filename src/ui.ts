@@ -170,14 +170,11 @@ function defaultExponents(preset: DhPreset): { a: bigint; b: bigint } {
 	return { a: 123456789n, b: 987654321n };
 }
 
-// ---------- 1. hero / quick explanation -------------------------------------
+// ---------- hero and Challenge callout ---------------------------------------
 
-function renderHero(): HTMLElement {
-	const section = el('header', 'hero-panel');
-	section.id = 'overview';
-	section.setAttribute('role', 'banner');
-	const demo = diffieHellman(23n, 5n, 6n, 15n);
-	section.innerHTML = `
+function renderHero(): DocumentFragment {
+	const top = document.createElement('template');
+	top.innerHTML = `
 		<header class="cl-hero">
 			<div class="cl-hero-main">
 				<h1 class="cl-hero-title">Diffie–Hellman &amp; MITM</h1>
@@ -192,6 +189,18 @@ function renderHero(): HTMLElement {
 		<aside class="challenge-callout" aria-label="Student challenge">
 			<a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
 		</aside>
+	`;
+	return top.content;
+}
+
+// ---------- 1. quick explanation --------------------------------------------
+
+function renderOverview(): HTMLElement {
+	const section = el('section', 'lab-section');
+	section.id = 'overview';
+	const demo = diffieHellman(23n, 5n, 6n, 15n);
+	section.innerHTML = `
+		<p class="section-kicker">Part 1 · Overview</p>
 		<div class="hero-steps">
 			<div class="hero-step">
 				<b>1 · Public setup</b>
@@ -817,7 +826,7 @@ function renderReferences(): HTMLElement {
 	return section;
 }
 
-// ---------- in-page section nav (scroll-spy) ---------------------------------
+// ---------- exhibit strip (scroll-spy) ---------------------------------------
 
 const NAV_ITEMS: { id: string; label: string }[] = [
 	{ id: 'overview', label: 'Overview' },
@@ -829,18 +838,21 @@ const NAV_ITEMS: { id: string; label: string }[] = [
 	{ id: 'challenge', label: 'Challenge' },
 ];
 
+// The exhibit strip every lab shares: one numbered cell per part, Challenge last.
+// The number is aria-hidden, so each link is named by its title alone.
 function renderNav(): HTMLElement {
-	const nav = el('nav', 'section-nav');
-	nav.setAttribute('aria-label', 'Sections of this demo');
-	nav.innerHTML = NAV_ITEMS.map(
-		(item) => `<a href="#${item.id}" data-nav="${item.id}">${escapeHtml(item.label)}</a>`,
-	).join('');
+	const nav = el('nav', 'exhibit-strip');
+	nav.setAttribute('aria-label', 'Exhibits');
+	nav.innerHTML = `<ol role="list">${NAV_ITEMS.map(
+		(item, i) =>
+			`<li><a class="exhibit-strip-item" href="#${item.id}" data-nav="${item.id}"><span class="exhibit-strip-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> ${escapeHtml(item.label)}</a></li>`,
+	).join('')}</ol>`;
 	return nav;
 }
 
 function wireScrollSpy(root: HTMLElement): void {
 	const links = new Map<string, HTMLAnchorElement>();
-	root.querySelectorAll<HTMLAnchorElement>('.section-nav a').forEach((a) => {
+	root.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item').forEach((a) => {
 		const id = a.dataset.nav;
 		if (id) links.set(id, a);
 	});
@@ -878,21 +890,22 @@ export function mountApp(root: HTMLElement): void {
 	shell.append(
 		renderHero(),
 		renderNav(),
+		renderOverview(),
 		renderPassive(),
 		renderMitm(),
 		renderCompare(),
 		renderTakeaways(),
 		renderReferences(),
 	);
-	root.append(shell);
+	// <main> already holds the Challenge panel (index.html); the lesson goes ahead of it.
+	root.prepend(shell);
 	wireCopyButtons(root);
 	wireScrollSpy(root);
 
-	// Pin the in-page nav just below the always-sticky shared header, whatever
-	// its measured height is.
+	// A strip link lands its part just under the always-sticky shared header,
+	// whatever its measured height is (see scroll-margin-top in style.css).
 	const headerEl = document.querySelector<HTMLElement>('.cl-topbar');
-	const navEl = shell.querySelector<HTMLElement>('.section-nav');
-	if (headerEl && navEl) {
+	if (headerEl) {
 		const setOffset = (): void => {
 			document.documentElement.style.setProperty('--cl-header-h', `${headerEl.offsetHeight}px`);
 		};

@@ -18,7 +18,7 @@ if (import.meta.env.DEV) {
 	console.groupEnd();
 }
 
-mountApp(document.querySelector<HTMLDivElement>('#app')!);
+mountApp(document.querySelector<HTMLElement>('#app')!);
 
 const challenge = document.getElementById('challenge');
 if (challenge) {

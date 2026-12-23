@@ -503,46 +503,6 @@
   border-color: var(--accent);
 }
 
-/* ---- in-page section nav (scroll-spy) ------------------------------------ */
-
-.section-nav {
-  position: sticky;
-  top: var(--cl-header-h, 56px);
-  z-index: 900;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 18px;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background-color: color-mix(in srgb, var(--panel-strong) 90%, transparent);
-  backdrop-filter: blur(12px);
-}
-
-.section-nav a {
-  padding: 7px 13px;
-  border-radius: 999px;
-  text-decoration: none;
-  color: var(--ink-soft);
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
-.section-nav a:hover {
-  color: var(--accent);
-}
-
-.section-nav a[aria-current='true'] {
-  background-color: var(--accent);
-  color: var(--on-accent);
-}
-
-.section-nav a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 /* ---- references & glossary ----------------------------------------------- */
 
 .reuse-grid {
@@ -651,8 +611,7 @@
 
 /* ---- Student Challenge (the shared panel brings its own stylesheet) ------- */
 
-.hero-panel > .challenge-callout {
-  margin: 0;
+.challenge-callout {
   background-color: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 .challenge-callout a {
@@ -686,8 +645,7 @@
   --student-alarm-ink: var(--ink-strong);
   --student-mono: var(--mono);
   --student-display: var(--sans);
-  width: min(1080px, calc(100% - 32px));
-  margin: 0 auto 24px;
+  margin: 24px 0 0;
   padding: 28px;
   border: 1px solid var(--line);
   border-radius: 26px;

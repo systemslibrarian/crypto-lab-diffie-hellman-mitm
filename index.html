@@ -142,9 +142,12 @@
     else dedupeBanner();
   })();
 </script>
-    <!-- role="main" (not <main>) so the lab's CSS/JS keep addressing a div. -->
-    <div id="app" role="main"></div>
+    <!-- One content column: <main> (the lesson, mounted by src/ui.ts ahead of the Challenge),
+         then Further reading, Related demos and the verse, outside <main> in the same column. -->
+    <div class="page-column">
+    <main id="app" tabindex="-1">
     <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+    </main>
     <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
@@ -180,6 +183,7 @@
 <footer class="scripture-footer">
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

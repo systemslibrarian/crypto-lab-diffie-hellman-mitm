@@ -693,7 +693,7 @@ test('REGRESSION: the hidden attribute actually hides — author display rules d
   const stillPainted = await page.evaluate(() => {
     const classes = [
       'wire', 'party', 'steps', 'kv', 'controls', 'field', 'stepper', 'key-grid',
-      'threat-strip', 'toy-banner', 'compare', 'hero-steps', 'section-nav',
+      'threat-strip', 'toy-banner', 'compare', 'hero-steps', 'exhibit-strip-item',
       'reuse-grid', 'related', 'glossary', 'ref-list', 'panel-card', 'lab-section',
     ];
     const out: string[] = [];
