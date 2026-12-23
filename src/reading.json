@@ -6,5 +6,45 @@
     "checkedUtc": "2026-12-21",
     "label": "Original key-exchange construction",
     "note": "The original journal paper introducing the public-key agreement construction."
+  },
+  {
+    "doi": "10.1007/bf00124891",
+    "citation": "W. Diffie, P. C. van Oorschot, M. J. Wiener. Authentication and authenticated key exchanges. Designs, Codes and Cryptography 2(2), 1992, pp. 107-125.",
+    "catalogId": "CL15540",
+    "checkedUtc": "2026-12-23",
+    "label": "Signed Diffie-Hellman against the man in the middle",
+    "note": "Presents the Station-to-Station protocol, in which each side signs both Diffie-Hellman shares of the exchange, so a share swapped in transit, as Mallory swaps them in Part 3 and in the first exercise of the Challenge, no longer verifies: the idea behind the signed-share check of Part 4."
+  },
+  {
+    "doi": "10.1007/3-540-49162-7_12",
+    "citation": "S. Blake-Wilson, A. Menezes. Unknown key-share attacks on the station-to-station (STS) protocol. Public Key Cryptography (PKC), 1999, pp. 154-170.",
+    "catalogId": "CL29714",
+    "checkedUtc": "2026-12-23",
+    "label": "Unknown key-share attacks on signed Diffie-Hellman",
+    "note": "Attacks the signed Station-to-Station protocol itself: a party can end up with a key that it believes it shares with one peer while it is shared with another, the identity-misbinding problem named in the glossary, which is why the transcript signed in Part 4 binds Alice's identity as well as both shares."
+  },
+  {
+    "doi": "10.1007/978-3-540-45146-4_24",
+    "citation": "H. Krawczyk. SIGMA: The 'SIGn-and-MAc' approach to authenticated Diffie-Hellman and its use in the IKE protocols. Advances in Cryptology (CRYPTO 2003), 2003, pp. 400-425.",
+    "catalogId": "CL13277",
+    "checkedUtc": "2026-12-23",
+    "label": "Complete authenticated Diffie-Hellman (SIGMA)",
+    "note": "Builds authenticated Diffie-Hellman from signatures over the shares plus a MAC under a key derived from the exchange, and studies its use in the IKE protocols: the complete protocol that the one-way check of Part 4 stops short of, as the page's note on SIGMA says."
+  },
+  {
+    "doi": "10.1007/3-540-69053-0_18",
+    "citation": "V. Shoup. Lower bounds for discrete logarithms and related problems. Advances in Cryptology (EUROCRYPT '97), 1997, pp. 256-266.",
+    "catalogId": "CL16293",
+    "checkedUtc": "2026-12-23",
+    "label": "Square-root lower bound for generic discrete-log attacks",
+    "note": "Proves that generic algorithms, which use only the group operations, need about the square root of the largest prime factor of the group order to compute a discrete logarithm. Baby-step giant-step, the break of Part 2 and of the second exercise of the Challenge, is such a generic algorithm, so when the group order has a large prime factor, only an attack that uses the structure of Z_p*, such as the number field sieve, does much better."
+  },
+  {
+    "doi": "10.1145/2810103.2813707",
+    "citation": "D. Adrian, K. Bhargavan, Z. Durumeric, P. Gaudry, M. Green, J. A. Halderman, N. Heninger, D. Springall, E. Thomé, L. Valenta, B. VanderSloot, E. Wustrow, S. Zanella-Béguelin, P. Zimmermann. Imperfect forward secrecy: How Diffie-Hellman fails in practice. ACM Conference on Computer and Communications Security (CCS), 2015, pp. 5-17.",
+    "catalogId": "CL10326",
+    "checkedUtc": "2026-12-23",
+    "label": "Logjam: number field sieve against shared primes",
+    "note": "Presents Logjam, in which a man in the middle downgrades TLS connections to export-grade Diffie-Hellman, and implements the number field sieve so that after a week-long precomputation for one 512-bit group each discrete log in it takes about a minute: the per-prime precomputation that Part 2 sets against the square-root cost of baby-step giant-step."
   }
 ]

@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-21T14:17:12.383308+00:00",
-  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions, secure-implementation standards, and the research and attack papers in Further reading. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
       "doi": "10.1109/tit.1976.1055638",
@@ -49,6 +49,102 @@
       "catalogRowAtCheck": 28403,
       "citation": "W. Diffie, M. Hellman. New directions in cryptography. IEEE Transactions on Information Theory, 1976, pp. 644-654.",
       "editionNote": "Catalog work identity matched by title. The cited 1976 journal DOI and byline are independently verified; the stored catalog copy was not compared byte for byte."
+    },
+    {
+      "doi": "10.1007/bf00124891",
+      "title": "Authentication and authenticated key exchanges",
+      "authors": [
+        "Whitfield Diffie",
+        "Paul C. van Oorschot",
+        "Michael J. Wiener"
+      ],
+      "year": 1992,
+      "venue": "Designs, Codes and Cryptography",
+      "publisher": "Springer Nature",
+      "pages": "107-125",
+      "officialSource": "https://doi.org/10.1007/bf00124891",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bf00124891",
+      "catalogId": "CL15540",
+      "citation": "W. Diffie, P. C. van Oorschot, M. J. Wiener. Authentication and authenticated key exchanges. Designs, Codes and Cryptography 2(2), 1992, pp. 107-125.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/3-540-49162-7_12",
+      "title": "Unknown Key-Share Attacks on the Station-to-Station (STS) Protocol",
+      "authors": [
+        "Simon Blake-Wilson",
+        "Alfred Menezes"
+      ],
+      "year": 1999,
+      "venue": "Public Key Cryptography",
+      "publisher": "Springer Science+Business Media",
+      "pages": "154-170",
+      "officialSource": "https://doi.org/10.1007/3-540-49162-7_12",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-49162-7_12",
+      "catalogId": "CL29714",
+      "citation": "S. Blake-Wilson, A. Menezes. Unknown key-share attacks on the station-to-station (STS) protocol. Public Key Cryptography (PKC), 1999, pp. 154-170.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-540-45146-4_24",
+      "title": "SIGMA: The ‘SIGn-and-MAc’ Approach to Authenticated Diffie-Hellman and Its Use in the IKE Protocols",
+      "authors": [
+        "Hugo Krawczyk"
+      ],
+      "year": 2003,
+      "venue": "Advances in Cryptology - CRYPTO 2003",
+      "publisher": "Springer Science+Business Media",
+      "pages": "400-425",
+      "officialSource": "https://doi.org/10.1007/978-3-540-45146-4_24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-45146-4_24",
+      "catalogId": "CL13277",
+      "citation": "H. Krawczyk. SIGMA: The 'SIGn-and-MAc' approach to authenticated Diffie-Hellman and its use in the IKE protocols. Advances in Cryptology (CRYPTO 2003), 2003, pp. 400-425.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/3-540-69053-0_18",
+      "title": "Lower Bounds for Discrete Logarithms and Related Problems",
+      "authors": [
+        "Victor Shoup"
+      ],
+      "year": 1997,
+      "venue": "Advances in Cryptology – EUROCRYPT 1997",
+      "publisher": "Springer Science+Business Media",
+      "pages": "256-266",
+      "officialSource": "https://doi.org/10.1007/3-540-69053-0_18",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-69053-0_18",
+      "catalogId": "CL16293",
+      "citation": "V. Shoup. Lower bounds for discrete logarithms and related problems. Advances in Cryptology (EUROCRYPT '97), 1997, pp. 256-266.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/2810103.2813707",
+      "title": "Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice",
+      "authors": [
+        "David Adrian",
+        "Karthikeyan Bhargavan",
+        "Zakir Durumeric",
+        "Pierrick Gaudry",
+        "Matthew Green",
+        "J. Alex Halderman",
+        "Nadia Heninger",
+        "Drew Springall",
+        "Emmanuel Thomé",
+        "Luke Valenta",
+        "Benjamin VanderSloot",
+        "Eric Wustrow",
+        "Santiago Zanella-Béguelin",
+        "Paul Zimmermann"
+      ],
+      "year": 2015,
+      "venue": "Proceedings of the 22nd ACM SIGSAC Conference on Computer and Communications Security",
+      "publisher": "Association for Computing Machinery",
+      "pages": "5-17",
+      "officialSource": "https://doi.org/10.1145/2810103.2813707",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2810103.2813707",
+      "catalogId": "CL10326",
+      "citation": "D. Adrian, K. Bhargavan, Z. Durumeric, P. Gaudry, M. Green, J. A. Halderman, N. Heninger, D. Springall, E. Thomé, L. Valenta, B. VanderSloot, E. Wustrow, S. Zanella-Béguelin, P. Zimmermann. Imperfect forward secrecy: How Diffie-Hellman fails in practice. ACM Conference on Computer and Communications Security (CCS), 2015, pp. 5-17.",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }

@@ -89,8 +89,27 @@ No environment variables, no API keys, no backend — everything runs client-sid
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Original key-exchange construction.** W. Diffie, M. Hellman. New directions in cryptography. IEEE Transactions on Information Theory, 1976, pp. 644-654. [doi:10.1109/tit.1976.1055638](https://doi.org/10.1109/tit.1976.1055638). The original journal paper introducing the public-key agreement construction.
+- **Signed Diffie-Hellman against the man in the middle.** W. Diffie, P. C. van Oorschot, M. J. Wiener. Authentication and authenticated key exchanges. Designs, Codes and Cryptography 2(2), 1992, pp. 107-125. [doi:10.1007/bf00124891](https://doi.org/10.1007/bf00124891). Presents the Station-to-Station protocol, in which each side signs both Diffie-Hellman shares of the exchange, so a share swapped in transit, as Mallory swaps them in Part 3 and in the first exercise of the Challenge, no longer verifies: the idea behind the signed-share check of Part 4.
+- **Unknown key-share attacks on signed Diffie-Hellman.** S. Blake-Wilson, A. Menezes. Unknown key-share attacks on the station-to-station (STS) protocol. Public Key Cryptography (PKC), 1999, pp. 154-170. [doi:10.1007/3-540-49162-7_12](https://doi.org/10.1007/3-540-49162-7_12). Attacks the signed Station-to-Station protocol itself: a party can end up with a key that it believes it shares with one peer while it is shared with another, the identity-misbinding problem named in the glossary, which is why the transcript signed in Part 4 binds Alice's identity as well as both shares.
+- **Complete authenticated Diffie-Hellman (SIGMA).** H. Krawczyk. SIGMA: The 'SIGn-and-MAc' approach to authenticated Diffie-Hellman and its use in the IKE protocols. Advances in Cryptology (CRYPTO 2003), 2003, pp. 400-425. [doi:10.1007/978-3-540-45146-4_24](https://doi.org/10.1007/978-3-540-45146-4_24). Builds authenticated Diffie-Hellman from signatures over the shares plus a MAC under a key derived from the exchange, and studies its use in the IKE protocols: the complete protocol that the one-way check of Part 4 stops short of, as the page's note on SIGMA says.
+- **Square-root lower bound for generic discrete-log attacks.** V. Shoup. Lower bounds for discrete logarithms and related problems. Advances in Cryptology (EUROCRYPT '97), 1997, pp. 256-266. [doi:10.1007/3-540-69053-0_18](https://doi.org/10.1007/3-540-69053-0_18). Proves that generic algorithms, which use only the group operations, need about the square root of the largest prime factor of the group order to compute a discrete logarithm. Baby-step giant-step, the break of Part 2 and of the second exercise of the Challenge, is such a generic algorithm, so when the group order has a large prime factor, only an attack that uses the structure of Z_p*, such as the number field sieve, does much better.
+- **Logjam: number field sieve against shared primes.** D. Adrian, K. Bhargavan, Z. Durumeric, P. Gaudry, M. Green, J. A. Halderman, N. Heninger, D. Springall, E. Thomé, L. Valenta, B. VanderSloot, E. Wustrow, S. Zanella-Béguelin, P. Zimmermann. Imperfect forward secrecy: How Diffie-Hellman fails in practice. ACM Conference on Computer and Communications Security (CCS), 2015, pp. 5-17. [doi:10.1145/2810103.2813707](https://doi.org/10.1145/2810103.2813707). Presents Logjam, in which a man in the middle downgrades TLS connections to export-grade Diffie-Hellman, and implements the number field sieve so that after a week-long precomputation for one 512-bit group each discrete log in it takes about a minute: the per-prime precomputation that Part 2 sets against the square-root cost of baby-step giant-step.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/)
+- [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/)
+- [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/)
+- [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/)
+- [OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

@@ -1,0 +1,7 @@
+[
+  { "id": "key-exchange", "title": "Key Exchange" },
+  { "id": "x3dh-wire", "title": "X3DH Wire" },
+  { "id": "noise-pipe", "title": "Noise Pipe" },
+  { "id": "tls-handshake", "title": "TLS Handshake" },
+  { "id": "opaque-gate", "title": "OPAQUE Gate" }
+]
