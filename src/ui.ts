@@ -201,6 +201,7 @@ function renderOverview(): HTMLElement {
 	const demo = diffieHellman(23n, 5n, 6n, 15n);
 	section.innerHTML = `
 		<p class="section-kicker">Part 1 · Overview</p>
+		<h2>The exchange in three steps</h2>
 		<div class="hero-steps">
 			<div class="hero-step">
 				<b>1 · Public setup</b>
