@@ -58,12 +58,16 @@ You are Eve, the passive attacker. `oracle.info()` gives you `p`, `g` and `A`. F
 exponent `a` and return it as exactly 5 bytes: `a.to_bytes(5, "big")`. You win when it is the number
 that Alice chose. It lies between 1 and p - 2. You can call `oracle.info()` up to 8 times per game.
 
-The page stops a program after 4 seconds per game. This kit has no time limit, so watch the time yourself.
+As on the page, your program may use 4 seconds for each game.
 
 ## Playing many games
 
 Every game makes new secret values. `run_game.py` prints what happened in each game, then your success
 rate with a 95% interval. Add `--trials 20` to play more games.
+
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. An error, a broken rule or
+more than 4 seconds in one game ends the whole run, and the stopped game is not a win and not a loss.
 
 ## What is in the kit
 
@@ -73,7 +77,7 @@ rate with a 95% interval. Add `--trials 20` to play more games.
   signed-share check. The Python standard library has none, so the kit uses an HMAC with a key that
   only Alice and Bob know. It gives the same decision in this game.
 - `run_game.py`: plays the games and counts the wins.
-- `labkit/`: AES-GCM and small helper functions. You do not need to read it.
+- `labkit/`: AES-GCM, small helper functions and the code that runs your program in its own process. You do not need to read it.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
   `python3 -m unittest discover -s tests`.
 

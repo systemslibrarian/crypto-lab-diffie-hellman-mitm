@@ -69,7 +69,7 @@ No environment variables, no API keys, no backend — everything runs client-sid
 | --- | --- |
 | `npm run build` | the reading list, the types and the production build |
 | `npm run test:unit` | 21 tests of the engine and 15 tests of the Challenge games |
-| `npm run test:python` | 15 tests of the Python kit (needs `python3`, 3.10 or newer) |
+| `npm run test:python` | 22 tests of the Python kit (needs `python3`, 3.10 or newer) |
 | `npm run test:challenge-mutations` | puts 61 deliberate mistakes into the rules of the games, one at a time, and requires a named test to fail for each |
 | `npm run test:a11y` | the browser tests, with accessibility checks and complete Challenge runs |
 
