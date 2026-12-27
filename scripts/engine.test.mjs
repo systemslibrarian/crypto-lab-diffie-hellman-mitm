@@ -234,4 +234,12 @@ test('PRESETS: every breakable preset uses a real prime; reference group is 2048
 		assert.equal(preset.breakable, discreteLogCost(preset.p).feasibleHere, preset.id);
 	}
 	assert.equal(discreteLogCost(presetById('real').p).bits, 2048);
+	// The glossary says the toy generators reach every value from 1 to p - 1 and
+	// that g = 2 in group 14 reaches half of them. g^((p-1)/2) tells the two apart.
+	for (const preset of PRESETS.filter((entry) => entry.breakable)) {
+		assert.equal(modPow(preset.g, (preset.p - 1n) / 2n, preset.p), preset.p - 1n, preset.id);
+	}
+	const real = presetById('real');
+	assert.equal(real.g, 2n);
+	assert.equal(modPow(real.g, (real.p - 1n) / 2n, real.p), 1n);
 });

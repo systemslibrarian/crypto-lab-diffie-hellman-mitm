@@ -745,7 +745,33 @@ test('out-of-range and non-numeric exponents are clamped into [1, p-2] and the e
     expect(BigInt(kv['A = gᵃ mod p']!.full)).toBe(modPow(5n, BigInt(c.expect), 23n));
     expect(BigInt(kv['Alice: Bᵃ mod p']!.full)).toBe(BigInt(kv['Bob: Aᵇ mod p']!.full));
     await expect(page.locator('#p-out .status')).toHaveClass(/status--ok/);
+    // …and the page says that it used another number than the typed one.
+    await expect(page.locator('#p-out')).toContainText('whole number from 1 to p − 2');
+    await expect(page.locator('#p-out')).toContainText(`Used here: a = ${c.expect}.`);
   }
+
+  // A valid exponent is used as typed, so there is nothing to say.
+  await page.locator('#p-a').fill('6');
+  await stamp(page, '#p-out');
+  await page.locator('#p-run').click();
+  await settled(page, '#p-out', /On the wire/);
+  await expect(page.locator('#p-out')).not.toContainText('Used here');
+
+  // "Break it" reads the same box, so the box and the reported exponent agree.
+  await page.locator('#p-a').fill('99999');
+  await stamp(page, '#p-out');
+  await page.locator('#p-break').click();
+  await settled(page, '#p-out', /Discrete-log attack/);
+  await expect(page.locator('#p-a')).toHaveValue('21');
+  await expect(page.locator('#p-out')).toContainText("Recovered Alice's secret: a = 21");
+  await expect(page.locator('#p-out')).toContainText('Used here: a = 21.');
+
+  // Mallory's panel changes a typed exponent in the same way, and says so for
+  // as long as that run is on the screen.
+  await runMitm(page, { a: '99999', b: '998', m1: '0', m2: '777' });
+  await expect(page.locator('#m-out')).toContainText('Used here: a = 2355, m₁ = 1.');
+  await runMitm(page, { a: '1751', b: '998', m1: '333', m2: '777' });
+  await expect(page.locator('#m-out')).not.toContainText('Used here');
 });
 
 test('every control stays live across a full session', async ({ page }) => {

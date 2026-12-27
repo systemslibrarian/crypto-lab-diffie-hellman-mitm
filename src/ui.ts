@@ -163,6 +163,13 @@ function parseExponent(raw: string, p: bigint, fallback: bigint): bigint {
 	}
 }
 
+// Say so when a typed exponent was changed, instead of changing it silently.
+function adjustedNote(typed: [string, string, bigint][]): string {
+	const moved = typed.filter(([, raw, used]) => raw.trim() !== used.toString());
+	if (moved.length === 0) return '';
+	return `<p class="muted">A secret exponent must be a whole number from 1 to p − 2. Used here: ${moved.map(([name, , used]) => `${name} = ${shortValue(used)}`).join(', ')}.</p>`;
+}
+
 function defaultExponents(preset: DhPreset): { a: bigint; b: bigint } {
 	if (preset.id === 'tiny') return { a: 6n, b: 15n };
 	if (preset.id === 'small') return { a: 1751n, b: 998n };
@@ -288,12 +295,15 @@ function renderPassive(): HTMLElement {
 	}
 
 	function runExchange(): void {
-		a = parseExponent(inA.value, preset.p, a);
-		b = parseExponent(inB.value, preset.p, b);
+		const rawA = inA.value;
+		const rawB = inB.value;
+		a = parseExponent(rawA, preset.p, a);
+		b = parseExponent(rawB, preset.p, b);
 		inA.value = a.toString();
 		inB.value = b.toString();
 		const r = diffieHellman(preset.p, preset.g, a, b);
 		out.innerHTML = `
+			${adjustedNote([['a', rawA, a], ['b', rawB, b]])}
 			<h3>On the wire (everything Eve sees)</h3>
 			<dl class="kv">
 				<dt>p (modulus)</dt><dd>${shortValue(r.p)}</dd>
@@ -315,7 +325,9 @@ function renderPassive(): HTMLElement {
 	}
 
 	function breakIt(): void {
-		a = parseExponent(inA.value, preset.p, a);
+		const rawA = inA.value;
+		a = parseExponent(rawA, preset.p, a);
+		inA.value = a.toString();
 		const A = modPow(preset.g, a, preset.p);
 		const t0 = performance.now();
 		const res = babyStepGiantStep(preset.g, A, preset.p, preset.p - 1n);
@@ -324,10 +336,11 @@ function renderPassive(): HTMLElement {
 		//   (1) the returned x really satisfies g^x ≡ A — the attack succeeded;
 		//   (2) that x is the very exponent Alice typed in. (1) does not imply
 		//       (2): if g were not a primitive root, several exponents map to A
-		//       and BSGS returns whichever it meets first. Every shipped preset
-		//       uses a primitive root so (2) holds, but we verify rather than
-		//       assume it, and say "an exponent" instead of "Alice's secret"
-		//       if it ever does not.
+		//       and BSGS returns whichever it meets first. Every preset that this
+		//       button can break uses a primitive root, so (2) holds. Group 14
+		//       does not (g = 2 has order (p-1)/2), but its button is disabled.
+		//       We verify (2) rather than assume it, and say "an exponent"
+		//       instead of "Alice's secret" if it ever does not hold.
 		const solves = res.x !== null && modPow(preset.g, res.x, preset.p) === A;
 		const isAlicesExponent = solves && res.x === a;
 		const costRows = PRESETS.map((pr) => {
@@ -339,6 +352,7 @@ function renderPassive(): HTMLElement {
 		}).join('');
 
 		out.innerHTML = `
+			${adjustedNote([['a', rawA, a]])}
 			<h3>Discrete-log attack — baby-step giant-step</h3>
 			${
 				solves && res.x !== null
@@ -465,6 +479,7 @@ function renderMitm(): HTMLElement {
 
 	let current = mitm(preset.p, preset.g, a, b, m1, m2);
 	let revealStep = STEP_COUNT;
+	let note = '';
 
 	function paint(): void {
 		const r = current;
@@ -478,6 +493,7 @@ function renderMitm(): HTMLElement {
 		}).join('');
 
 		out.innerHTML = `
+			${note}
 			<div class="wire">
 				<div class="party party--alice">
 					<h4>👩 Alice</h4>
@@ -541,14 +557,16 @@ function renderMitm(): HTMLElement {
 	}
 
 	function run(): void {
-		a = parseExponent(inA.value, preset.p, a);
-		b = parseExponent(inB.value, preset.p, b);
-		m1 = parseExponent(inM1.value, preset.p, m1);
-		m2 = parseExponent(inM2.value, preset.p, m2);
+		const raw = [inA.value, inB.value, inM1.value, inM2.value] as const;
+		a = parseExponent(raw[0], preset.p, a);
+		b = parseExponent(raw[1], preset.p, b);
+		m1 = parseExponent(raw[2], preset.p, m1);
+		m2 = parseExponent(raw[3], preset.p, m2);
 		inA.value = a.toString();
 		inB.value = b.toString();
 		inM1.value = m1.toString();
 		inM2.value = m2.toString();
+		note = adjustedNote([['a', raw[0], a], ['b', raw[1], b], ['m₁', raw[2], m1], ['m₂', raw[3], m2]]);
 		current = mitm(preset.p, preset.g, a, b, m1, m2);
 		revealStep = 1; // start the walkthrough from the top
 		// The relay below was encrypted under the PREVIOUS run's two keys. Those
@@ -794,7 +812,7 @@ function renderReferences(): HTMLElement {
 	const glossary: { term: string; def: string }[] = [
 		{ term: 'Discrete logarithm', def: 'Given g, p and A = gˣ mod p, recovering x. This is one sufficient route to break DH, but it is distinct from directly computing the shared value.' },
 		{ term: 'Computational Diffie–Hellman (CDH)', def: 'Given gᵃ and gᵇ, compute gᵃᵇ without either exponent. This is the direct passive shared-value problem.' },
-		{ term: 'Generator / primitive root', def: 'An element g whose powers cycle through the group, so gˣ can land on every value.' },
+		{ term: 'Generator / primitive root', def: 'The powers of a generator g run through every value of the group it generates. If that group is all of 1 to p − 1, g is also called a primitive root. The three toy presets use primitive roots. RFC 3526 group 14 uses g = 2, whose powers reach exactly half of those values: a subgroup of prime order (p − 1)/2.' },
 		{ term: 'Ephemeral key', def: 'A per-session secret exponent (a, b) discarded afterward — the source of forward secrecy.' },
 		{ term: 'Shared secret', def: 'The common value g^{ab} both parties derive but never transmit.' },
 		{ term: 'Man-in-the-middle (active attacker)', def: 'An adversary who can read AND modify messages, not just observe — Mallory here.' },
