@@ -334,7 +334,7 @@ function renderPassive(): HTMLElement {
 		const ms = (performance.now() - t0).toFixed(1);
 		// Two separate checks, both run before anything is claimed:
 		//   (1) the returned x really satisfies g^x ≡ A — the attack succeeded;
-		//   (2) that x is the very exponent Alice typed in. (1) does not imply
+		//   (2) that x is the very exponent Alice used. (1) does not imply
 		//       (2): if g were not a primitive root, several exponents map to A
 		//       and BSGS returns whichever it meets first. Every preset that this
 		//       button can break uses a primitive root, so (2) holds. Group 14
@@ -361,7 +361,7 @@ function renderPassive(): HTMLElement {
 								? `Recovered Alice's secret: a = ${res.x.toString()}`
 								: `Recovered an exponent that opens the exchange: x = ${res.x.toString()} — Alice used a = ${a.toString()}, but both satisfy gˣ ≡ A, so both yield her key`
 						} — in ${res.steps.toLocaleString()} group operations (${ms} ms).</p>
-					   <p class="muted" style="margin-top:6px">The algorithm found it with no inside knowledge: it solved <code>gˣ ≡ A (mod p)</code> directly, and this page re-computed <code>gˣ mod p</code> and compared it against <code>A</code>${isAlicesExponent ? ' and against the exponent Alice actually typed' : ''} before printing that line. Eve now computes the “shared” secret too.</p>`
+					   <p class="muted" style="margin-top:6px">The algorithm found it with no inside knowledge: it solved <code>gˣ ≡ A (mod p)</code> directly, and this page re-computed <code>gˣ mod p</code> and compared it against <code>A</code>${isAlicesExponent ? ' and against the exponent Alice actually used' : ''} before printing that line. Eve now computes the “shared” secret too.</p>`
 					: `<p class="status status--info">This modulus is too large for <em>baby-step giant-step</em>: that algorithm would need about 2<sup>${Math.round(discreteLogCost(preset.p).approxLog2Steps)}</sup> steps here, so it is left disabled. Trivial versus hopeless for the same algorithm is the shape of the discrete-log assumption — but 2<sup>${Math.round(discreteLogCost(preset.p).approxLog2Steps)}</sup> is <em>not</em> this group's security level; see below.</p>`
 			}
 			<div class="table-scroll">

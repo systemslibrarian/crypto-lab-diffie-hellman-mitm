@@ -765,6 +765,7 @@ test('out-of-range and non-numeric exponents are clamped into [1, p-2] and the e
   await expect(page.locator('#p-a')).toHaveValue('21');
   await expect(page.locator('#p-out')).toContainText("Recovered Alice's secret: a = 21");
   await expect(page.locator('#p-out')).toContainText('Used here: a = 21.');
+  await expect(page.locator('#p-out')).not.toContainText('actually typed');
 
   // Mallory's panel changes a typed exponent in the same way, and says so for
   // as long as that run is on the screen.
